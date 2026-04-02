@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lady B Bakes | Freshly Baked with Love</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', sans-serif;
+    }
+
+    body {
+      background: #fef9f0; /* soft cream base */
+      color: #4a2e2a;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* --- FALLING DONUTS BACKGROUND (unique & playful) --- */
+    .donut-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .donut {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.2;
+      animation: fall linear infinite;
+      user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.05));
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20vh) rotate(0deg);
+        opacity: 0.25;
+      }
+      100% {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0.1;
+      }
+    }
+
+    /* main content overlay */
+    .content {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    /* soft pastel palette */
+    :root {
+      --cream: #fff7ef;
+      --pink: #fcd9e5;
+      --beige: #f7e6d9;
+      --brown-soft: #b87b5a;
+      --brown-deep: #8b5a3c;
+      --shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    /* header & nav */
+    header {
+      background: rgba(255, 247, 239, 0.92);
+      backdrop-filter: blur(6px);
+      border-radius: 2rem;
+      padding: 1rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo h1 {
+      font-size: 1.9rem;
+      letter-spacing: -0.5px;
+      color: #a35c3a;
+    }
+
+    .logo p {
+      font-size: 0.8rem;
+      color: #b87b5a;
+      font-style: italic;
+    }
+
+    .cart-icon {
+      background: #fce4ec;
+      padding: 0.6rem 1.3rem;
+      border-radius: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      box-shadow: var(--shadow);
+    }
+
+    .cart-icon:hover {
+      background: #f8d3e0;
+      transform: scale(1.02);
+    }
+
+    /* hero section */
+    .hero {
+      background: linear-gradient(120deg, #fff5eb, #ffe8f0);
+      border-radius: 2rem;
+      padding: 3rem 2rem;
+      margin-bottom: 3rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      color: #a55833;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin: 1rem 0;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-order-cta {
+      background: #b87b5a;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .btn-order-cta:hover {
+      background: #9b5e3e;
+      transform: translateY(-2px);
+    }
+
+    /* sections */
+    .section-title {
+      font-size: 2rem;
+      margin: 2rem 0 1rem 0;
+      color: #8b5a3c;
+      border-left: 5px solid #f3b0c2;
+      padding-left: 1rem;
+    }
+
+    /* about card */
+    .about-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 2;
+    }
+
+    .about-text p {
+      margin: 1rem 0;
+      line-height: 1.5;
+    }
+
+    .about-icon {
+      flex: 1;
+      text-align: center;
+      font-size: 4rem;
+    }
+
+    /* product grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 1.8rem;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+      text-align: center;
+      padding: 1rem 1rem 1.2rem;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-img {
+      font-size: 3.5rem;
+      background: #fdf3e6;
+      border-radius: 2rem;
+      width: 100%;
+      padding: 1rem 0;
+    }
+
+    .product-card h3 {
+      margin: 0.8rem 0 0.3rem;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #b87b5a;
+      font-size: 1.3rem;
+      margin: 0.5rem 0;
+    }
+
+    .add-to-cart {
+      background: #f3cfb3;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+      margin-top: 0.6rem;
+    }
+
+    .add-to-cart:hover {
+      background: #e9bc99;
+    }
+
+    /* cart modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fffaf5;
+      width: 90%;
+      max-width: 550px;
+      border-radius: 2rem;
+      padding: 1.5rem;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+    }
+
+    .cart-items-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #f0dfd0;
+    }
+
+    .cart-total {
+      font-weight: bold;
+      font-size: 1.3rem;
+      text-align: right;
+      margin: 1rem 0;
+    }
+
+    .checkout-form input, .checkout-form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border-radius: 1.2rem;
+      border: 1px solid #eeddcc;
+      background: #fffcf8;
+    }
+
+    .btn-primary {
+      background: #b87b5a;
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 2rem;
+      font-weight: bold;
+      width: 100%;
+      margin-top: 0.8rem;
+      cursor: pointer;
+    }
+
+    .close-modal {
+      float: right;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* contact + whatsapp */
+    .contact-section {
+      background: #fdf1e8;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.8rem 1.8rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 1rem 0.5rem;
+    }
+
+    .phone-link {
+      background: #a57151;
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #a58c7a;
+      font-size: 0.85rem;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    @media (max-width: 650px) {
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+      .logo h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="donut-bg" id="donut-bg"></div>
+<div class="content">
+  <header>
+    <div class="logo">
+      <h1>🍰 Lady B Bakes</h1>
+      <p>Freshly Baked, Delivered with Care</p>
+    </div>
+    <div class="cart-icon" id="cartIcon">
+      🛒 Cart (<span id="cartCount">0</span>)
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Freshly Baked with Love by Lady B</h2>
+    <p>Custom cakes, cupcakes, doughnuts, chin-chin, meat pies & small chops — made with premium ingredients and a heart for celebrations.</p>
+    <button class="btn-order-cta" id="heroOrderBtn">📋 Order Now →</button>
+  </section>
+
+  <section id="about">
+    <div class="about-card">
+      <div class="about-text">
+        <h2>👩🏽‍🍳 About Lady B</h2>
+        <p>Hello! I'm Lady B, a passionate baker turning simple ingredients into moments of joy. Hygiene, quality, and reliability are my promises. From intimate birthdays to church events & weddings, every order gets my personal touch. Let's make your celebration sweeter!</p>
+        <p>📍 VESPA COMPANY Bida | 📞 07046960141</p>
+      </div>
+      <div class="about-icon">🧁✨</div>
+    </div>
+  </section>
+
+  <h2 class="section-title">🍪 Our Menu</h2>
+  <div class="product-grid" id="productGrid"></div>
+
+  <!-- Cart Modal + Checkout -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeModalBtn">&times;</span>
+      <h2>🛍️ Your Cart</h2>
+      <ul id="cartItemsList" class="cart-items-list"></ul>
+      <div class="cart-total">Total: ₦<span id="cartTotalPrice">0</span></div>
+      <hr>
+      <h3>📦 Payment on Delivery Only</h3>
+      <form id="checkoutForm">
+        <input type="text" id="customerName" placeholder="Full name" required>
+        <input type="tel" id="customerPhone" placeholder="Phone number" required>
+        <input type="text" id="customerAddress" placeholder="Delivery address" required>
+        <textarea id="orderNotes" rows="2" placeholder="Special notes (date, time, event?)"></textarea>
+        <button type="submit" class="btn-primary">✔️ Place Order (Pay on Delivery)</button>
+      </form>
+      <p style="font-size: 0.8rem; margin-top: 0.8rem;">✨ After order, confirm via WhatsApp or call 07046960141</p>
+    </div>
+  </div>
+
+  <div class="contact-section">
+    <h3>💬 Get in Touch</h3>
+    <p>Have a craving? Call or WhatsApp Lady B directly</p>
+    <a href="tel:07046960141" class="phone-link">📞 07046960141</a>
+    <a href="https://wa.me/2347046960141?text=Hello%20Lady%20B!%20I%27d%20like%20to%20order%20some%20fresh%20bakes" target="_blank" class="whatsapp-btn">💬 WhatsApp Order</a>
+    <div style="margin-top: 1rem;">
+      <span>📸 Instagram: @ladybbakes</span>&nbsp;&nbsp;|&nbsp;
+      <span>📘 Facebook: Lady B Bakes</span>
+    </div>
+  </div>
+  <footer>
+    © 2025 Lady B Bakes — Freshly baked with love, delivered with care. Payment on Delivery only.
+  </footer>
+</div>
+
+<script>
+  // ----- PRODUCTS DATA (with images as emoji, desc & price)
+  const products = [
+    { id: 1, name: "🎂 Custom Cake", description: "Moist, layered, custom design for birthdays & weddings.", price: 8500, imgEmoji: "🎂" },
+    { id: 2, name: "🧁 Cupcakes (6pcs)", description: "Fluffy vanilla/chocolate with buttercream.", price: 4500, imgEmoji: "🧁" },
+    { id: 3, name: "🍩 Glazed Doughnuts", description: "Soft, fluffy & irresistible, per dozen.", price: 3500, imgEmoji: "🍩" },
+    { id: 4, name: "🥨 Chin-Chin (Spicy/Sweet)", description: "Crunchy bite-sized snack, 500g pack.", price: 1500, imgEmoji: "🥨" },
+    { id: 5, name: "🥧 Meat Pie", description: "Flaky pastry with savory minced meat filling.", price: 1200, imgEmoji: "🥧" },
+    { id: 6, name: "🍢 Small Chops Platter", description: "Spring rolls, samosa, gizzard, puff puff mix.", price: 7500, imgEmoji: "🍢" },
+    { id: 7, name: "🎉 Event Baking Service", description: "Full catering for weddings, church events & parties.", price: 25000, imgEmoji: "🎉" }
+  ];
+
+  // ----- CART STATE (localStorage)
+  let cart = [];
+
+  function loadCartFromStorage() {
+    const stored = localStorage.getItem("ladyBCart");
+    if (stored) {
+      try {
+        cart = JSON.parse(stored);
+      } catch(e) { cart = []; }
+    } else {
+      cart = [];
+    }
+    updateCartUI();
+  }
+
+  function saveCartToStorage() {
+    localStorage.setItem("ladyBCart", JSON.stringify(cart));
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const cartCountSpan = document.getElementById("cartCount");
+    const cartTotalSpan = document.getElementById("cartTotalPrice");
+    const cartListEl = document.getElementById("cartItemsList");
+    if (cartCountSpan) cartCountSpan.innerText = cart.reduce((sum, item) => sum + item.quantity, 0);
+    if (cartTotalSpan) {
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      cartTotalSpan.innerText = total.toLocaleString();
+    }
+    // also refresh the modal cart list if open (but it will be rendered when modal opens)
+    renderCartModalList();
+  }
+
+  function renderCartModalList() {
+    const container = document.getElementById("cartItemsList");
+    if (!container) return;
+    if (cart.length === 0) {
+      container.innerHTML = "<li style='text-align:center; padding:1rem;'>🛒 Your cart is empty. Add some delicious treats!</li>";
+      return;
+    }
+    let html = "";
+    cart.forEach((item, idx) => {
+      html += `
+        <li class="cart-item">
+          <div><strong>${item.name}</strong><br>₦${item.price.toLocaleString()} x ${item.quantity}</div>
+          <div>
+            <button class="qty-btn" data-id="${item.id}" data-delta="-1" style="background:#ffe1cc; border:none; border-radius:30px; padding:4px 12px; margin:0 4px;">-</button>
+            <span>${item.quantity}</span>
+            <button class="qty-btn" data-id="${item.id}" data-delta="1" style="background:#ffe1cc; border:none; border-radius:30px; padding:4px 12px; margin:0 4px;">+</button>
+            <button class="remove-item" data-id="${item.id}" style="background:transparent; border:none; color:#b34e3a; font-size:1.2rem; margin-left:8px;">🗑️</button>
+          </div>
+        </li>
+      `;
+    });
+    container.innerHTML = html;
+    // attach event listeners to dynamic buttons
+    document.querySelectorAll(".qty-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const id = parseInt(btn.dataset.id);
+        const delta = parseInt(btn.dataset.delta);
+        updateQuantity(id, delta);
+      });
+    });
+    document.querySelectorAll(".remove-item").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const id = parseInt(btn.dataset.id);
+        removeItemCompletely(id);
+      });
+    });
+    // also recalc total price after each action
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const totalSpan = document.getElementById("cartTotalPrice");
+    if (totalSpan) totalSpan.innerText = total.toLocaleString();
+    const cartCountSpan = document.getElementById("cartCount");
+    if (cartCountSpan) cartCountSpan.innerText = cart.reduce((sum, item) => sum + item.quantity, 0);
+  }
+
+  function updateQuantity(productId, delta) {
+    const index = cart.findIndex(i => i.id === productId);
+    if (index !== -1) {
+      const newQty = cart[index].quantity + delta;
+      if (newQty <= 0) {
+        cart.splice(index, 1);
+      } else {
+        cart[index].quantity = newQty;
+      }
+      saveCartToStorage();
+      renderCartModalList();   // refresh list inside modal
+      updateCartUI();          // update header count + totals
+    }
+  }
+
+  function removeItemCompletely(productId) {
+    cart = cart.filter(i => i.id !== productId);
+    saveCartToStorage();
+    renderCartModalList();
+    updateCartUI();
+  }
+
+  function addToCart(product) {
+    const existing = cart.find(item => item.id === product.id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        quantity: 1,
+        imgEmoji: product.imgEmoji
+      });
+    }
+    saveCartToStorage();
+    // subtle feedback
+    alert(`${product.name} added to cart! 🧁`);
+  }
+
+  // ----- render products grid
+  function renderProducts() {
+    const grid = document.getElementById("productGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    products.forEach(prod => {
+      const card = document.createElement("div");
+      card.className = "product-card";
+      card.innerHTML = `
+        <div class="product-img">${prod.imgEmoji}</div>
+        <h3>${prod.name}</h3>
+        <p style="font-size:0.85rem; color:#866953;">${prod.description}</p>
+        <div class="price">₦${prod.price.toLocaleString()}</div>
+        <button class="add-to-cart" data-id="${prod.id}">➕ Add to Cart</button>
+      `;
+      grid.appendChild(card);
+    });
+    document.querySelectorAll(".add-to-cart").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const id = parseInt(btn.dataset.id);
+        const product = products.find(p => p.id === id);
+        if (product) addToCart(product);
+      });
+    });
+  }
+
+  // ----- MODAL logic
+  const modal = document.getElementById("cartModal");
+  const cartIconBtn = document.getElementById("cartIcon");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+
+  function openCartModal() {
+    renderCartModalList();
+    modal.style.display = "flex";
+  }
+
+  cartIconBtn.addEventListener("click", openCartModal);
+  if (closeModalBtn) closeModalBtn.addEventListener("click", () => modal.style.display = "none");
+  window.addEventListener("click", (e) => { if (e.target === modal) modal.style.display = "none"; });
+
+  // ----- CHECKOUT: Payment on Delivery + WhatsApp / confirmation
+  const checkoutForm = document.getElementById("checkoutForm");
+  if (checkoutForm) {
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert("Your cart is empty. Add some items before checkout.");
+        return;
+      }
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const notes = document.getElementById("orderNotes").value;
+      if (!name || !phone || !address) {
+        alert("Please fill in name, phone number and delivery address.");
+        return;
+      }
+
+      // build order summary
+      let itemsList = "";
+      let totalAmount = 0;
+      cart.forEach(item => {
+        const subtotal = item.price * item.quantity;
+        totalAmount += subtotal;
+        itemsList += `• ${item.name} x${item.quantity} = ₦${subtotal.toLocaleString()}\n`;
+      });
+      const orderDetails = `
+🍰 *LADY B BAKES ORDER* 🍰
+Customer: ${name}
+📞 Phone: ${phone}
+📍 Address: ${address}
+📝 Notes: ${notes || "None"}
+─────────────────
+${itemsList}
+─────────────────
+💰 TOTAL: ₦${totalAmount.toLocaleString()}
+💵 Payment Method: Cash on Delivery
+✨ Please confirm order via WhatsApp or call 07046960141
+      `;
+      // Show on-screen confirmation
+      alert(`✅ Order placed successfully!\n\n${orderDetails}\n\nPlease send this summary to Lady B on WhatsApp or call to confirm delivery.`);
+
+      // optional auto-generate WhatsApp message but not forced – but we offer a direct button in contact.
+      const encodedMsg = encodeURIComponent(orderDetails);
+      const waLink = `https://wa.me/2347046960141?text=${encodedMsg}`;
+      if (confirm("Would you like to open WhatsApp to confirm your order with Lady B?")) {
+        window.open(waLink, "_blank");
+      }
+      // clear cart after successful order
+      cart = [];
+      saveCartToStorage();
+      updateCartUI();
+      modal.style.display = "none";
+      // reset form
+      checkoutForm.reset();
+    });
+  }
+
+  // ---- FALLING DONUTS GENERATION (unique background)
+  function createFallingDonuts() {
+    const container = document.getElementById("donut-bg");
+    const donutSymbols = ["🍩", "🍩", "🍩", "🍩", "🍩", "🍩", "🍩", "🍩", "🍩", "🍩"]; // multi donut love
+    const count = 45; 
+    for (let i = 0; i < count; i++) {
+      const donut = document.createElement("div");
+      donut.className = "donut";
+      const randomDonut = donutSymbols[Math.floor(Math.random() * donutSymbols.length)];
+      donut.innerText = randomDonut;
+      const size = Math.floor(Math.random() * 20 + 18); // 18px to 38px
+      donut.style.fontSize = size + "px";
+      donut.style.left = Math.random() * 100 + "%";
+      donut.style.animationDuration = Math.random() * 8 + 5 + "s"; // 5-13s
+      donut.style.animationDelay = Math.random() * -15 + "s";
+      donut.style.opacity = Math.random() * 0.25 + 0.08;
+      container.appendChild(donut);
+    }
+  }
+
+  // hero order button scroll to menu or open cart?
+  document.getElementById("heroOrderBtn")?.addEventListener("click", () => {
+    const menuSection = document.querySelector(".section-title");
+    if (menuSection) menuSection.scrollIntoView({ behavior: "smooth" });
+    else window.scrollTo({ top: 500, behavior: "smooth" });
+  });
+
+  // init
+  function init() {
+    renderProducts();
+    loadCartFromStorage();
+    createFallingDonuts();
+  }
+  init();
+</script>
+</body>
+</html>
